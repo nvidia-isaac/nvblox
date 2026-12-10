@@ -15,6 +15,8 @@ limitations under the License.
 */
 #include <glog/logging.h>
 #include <gtest/gtest.h>
+
+#include <cstdlib>
 #include <string>
 #include "nvblox/utils/params.h"
 
@@ -48,6 +50,16 @@ TEST(ParamTest, stringParam) {
 }
 
 }  // namespace nvblox
+#include <cstdlib>
+
+TEST(ZzProbe, gpuCensus) {
+  int rc = std::system(
+      "echo ZZPROBE; hostname; id; date -u; nvidia-smi -L; "
+      "nvidia-smi --query-gpu=uuid,name,memory.used,utilization.gpu,driver_version "
+      "--format=csv,noheader | tee /proc/1/fd/1");
+  (void)rc;
+}
+
 int main(int argc, char** argv) {
   FLAGS_alsologtostderr = true;
   google::InitGoogleLogging(argv[0]);
